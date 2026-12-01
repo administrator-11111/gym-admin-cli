@@ -10,10 +10,8 @@ dependencies {
     implementation(project(":shared"))
 
     implementation(compose.desktop.currentOs)
-    // Material 3 ya estaba en el catálogo de la plantilla (antes solo lo usaba :shared).
     implementation(libs.compose.material3)
     implementation(libs.kotlinx.coroutinesSwing)
-
     implementation(libs.compose.uiToolingPreview)
 }
 
