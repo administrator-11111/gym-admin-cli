@@ -74,7 +74,7 @@ fun LoginScreen(
         Image(
             painter = painterResource(Res.drawable.login_bg),
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize(),
         )
 
@@ -85,8 +85,8 @@ fun LoginScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            GymColors.FondoNegro.copy(alpha = 0.58f),
-                            GymColors.FondoNegro.copy(alpha = 0.78f),
+                            GymColors.FondoNegro.copy(alpha = 0.38f),
+                            GymColors.FondoNegro.copy(alpha = 0.56f),
                         ),
                     ),
                 ),
@@ -94,10 +94,10 @@ fun LoginScreen(
 
         Card(
             modifier = Modifier.padding(24.dp).width(440.dp),
-            colors = CardDefaults.cardColors(containerColor = GymColors.SuperficieCarbon.copy(alpha = 0.94f)),
-            border = BorderStroke(1.dp, GymColors.DoradoPrincipal.copy(alpha = 0.35f)),
+            colors = CardDefaults.cardColors(containerColor = GymColors.SuperficieCarbon.copy(alpha = 0.78f)),
+            border = BorderStroke(1.dp, GymColors.DoradoPrincipal.copy(alpha = 0.45f)),
             shape = RoundedCornerShape(18.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         ) {
             Column(
                 modifier = Modifier.padding(32.dp),
