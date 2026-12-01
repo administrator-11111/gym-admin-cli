@@ -25,7 +25,11 @@ import com.gymadmin.app.ui.pantallas.ClientesScreen
 import com.gymadmin.app.ui.pantallas.DashboardScreen
 import com.gymadmin.app.ui.pantallas.SuscripcionesScreen
 import com.gymadmin.app.ui.tema.GymAdminTheme
-
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import com.gymadmin.app.modelos.Administrador
+import com.gymadmin.app.ui.pantallas.LoginScreen
 /**
  * Estructura principal de la ventana: encabezado, barra lateral y contenido.
  *
@@ -36,38 +40,59 @@ import com.gymadmin.app.ui.tema.GymAdminTheme
 @Composable
 fun GymAdminApp() {
     GymAdminTheme {
+        var adminActual by remember { mutableStateOf<Administrador?>(null) }
         var seccionActual by remember { mutableStateOf(Seccion.DASHBOARD) }
 
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Column {
-                            Text("GymAdmin", fontWeight = FontWeight.Bold)
-                            Text(
-                                text = "Sistema de administración de gimnasio",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+        val admin = adminActual
+        if (admin == null) {
+            Surface(modifier = Modifier.fillMaxSize()) {
+                LoginScreen(onLoginExitoso = { adminActual = it })
+            }
+        } else {
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Column {
+                                Text("GymAdmin", fontWeight = FontWeight.Bold)
+                                Text(
+                                    text = "Administrador: ${admin.nombreCompleto}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                        },
+                        actions = {
+                            TextButton(
+                                onClick = {
+                                    adminActual = null
+                                    seccionActual = Seccion.DASHBOARD
+                                },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                                ),
+                            ) {
+                                Text("Cerrar sesión")
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
+                },
+            ) { espacioInterno ->
+                Row(Modifier.fillMaxSize().padding(espacioInterno)) {
+                    BarraNavegacion(
+                        seccionActual = seccionActual,
+                        onSeleccionar = { seccionActual = it },
+                    )
+                    VerticalDivider()
+                    Box(Modifier.fillMaxSize()) {
+                        when (seccionActual) {
+                            Seccion.DASHBOARD -> DashboardScreen()
+                            Seccion.CLIENTES -> ClientesScreen()
+                            Seccion.SUSCRIPCIONES -> SuscripcionesScreen()
                         }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    ),
-                )
-            },
-        ) { espacioInterno ->
-            Row(Modifier.fillMaxSize().padding(espacioInterno)) {
-                BarraNavegacion(
-                    seccionActual = seccionActual,
-                    onSeleccionar = { seccionActual = it },
-                )
-                VerticalDivider()
-                Box(Modifier.fillMaxSize()) {
-                    when (seccionActual) {
-                        Seccion.DASHBOARD -> DashboardScreen()
-                        Seccion.CLIENTES -> ClientesScreen()
-                        Seccion.SUSCRIPCIONES -> SuscripcionesScreen()
                     }
                 }
             }
