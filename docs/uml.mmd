@@ -1,9 +1,61 @@
 classDiagram
+    %% =========================================================
+    %% Capa de Plataforma KMP (shared/commonMain + jvmMain)
+    %% =========================================================
+    class FechaHoraSistema {
+        +dia: Int
+        +mes: Int
+        +anio: Int
+        +hora: Int
+        +minuto: Int
+        +segundo: Int
+    }
+
+    class PlataformaKmp {
+        <<expect/actual>>
+        +fechaActualDelSistema() Triple~Int, Int, Int~
+        +fechaHoraActualDelSistema() FechaHoraSistema
+        +resolverRutaDatos(nombreArchivo: String) String
+        +existeArchivo(ruta: String) Boolean
+        +leerLineas(ruta: String) List~String~
+        +escribirLineas(ruta: String, lineas: List~String~) Unit
+        +agregarLinea(ruta: String, linea: String) Unit
+    }
+
+    %% =========================================================
+    %% Capa de Interfaces y Contratos (shared/commonMain)
+    %% =========================================================
     class Imprimible {
         <<interface>>
         +resumenDatos() String
     }
 
+    class RepositorioLogs {
+        <<interface>>
+        +cargarLogs(rutaArchivo: String?) List~RegistroLog~
+        +registrar(registro: RegistroLog) Result~Unit~
+        +obtenerLogs() List~RegistroLog~
+        +obtenerUltimoLoginPorUsuario() Map~String, String~
+        +reiniciarParaPruebas(rutaArchivo: String) Unit
+    }
+
+    class EventoSistema {
+        <<enumeration>>
+        DATOS_CARGADOS
+        CLIENTES_ACTUALIZADOS
+        ADMINISTRADORES_ACTUALIZADOS
+        LOGS_ACTUALIZADOS
+        SESION_ACTUALIZADA
+    }
+
+    class ObservadorSistema {
+        <<interface>>
+        +onDatosActualizados(evento: EventoSistema) Unit
+    }
+
+    %% =========================================================
+    %% Capa de Modelos de Dominio (shared/commonMain)
+    %% =========================================================
     class Usuario {
         <<abstract>>
         +id: Int
@@ -14,8 +66,12 @@ classDiagram
     class Administrador {
         -nombreUsuario: String
         -clave: String
+        -activo: Boolean
+        -ultimoInicioSesion: String?
         +obtenerNombreUsuario() String
-        +obtenerClave() String
+        +estaActivo() Boolean
+        +obtenerUltimoInicioSesion() String?
+        +registrarInicioSesion(fechaHora: String) Unit
         +validarCredenciales(usuario: String, clave: String) Boolean
         +resumenDatos() String
         +toCsvRow() String
@@ -25,9 +81,8 @@ classDiagram
         -suscripcionActual: Suscripcion
         -activo: Boolean
         +estaActivo() Boolean
-        +activar() Unit
-        +desactivar() Unit
         +esMoroso() Boolean
+        +conDatosActualizados(nuevoNombre: String, nuevaSuscripcion: Suscripcion) Cliente
         +obtenerCostoSuscripcion() Double
         +obtenerTipoPlan() String
         +obtenerFechaInicio() Fecha
@@ -45,70 +100,293 @@ classDiagram
         +obtenerCosto() Double
         +obtenerFechaInicio() Fecha
         +obtenerFechaFin() Fecha
+        +normalizarTipoPlan(tipoPlan: String)$ String
         +duracionMeses(tipoPlan: String)$ Int
-        -calcularFechaFin(tipoPlan: String)$ Fecha
+        +calcularFechaFinDesde(fechaInicio: Fecha, tipoPlan: String)$ Fecha
     }
 
     class Fecha {
         -dia: Int
         -mes: Int
         -anio: Int
-        +aLocalDate() LocalDate
+        +copiar() Fecha
         +sumarMeses(n: Int) Unit
+        +compareTo(other: Fecha) Int
         +toString() String
         +desdeString(cadena: String)$ Fecha
     }
 
+    class TipoAccionLog {
+        <<enumeration>>
+        LOGIN_EXITOSO
+        LOGIN_FALLIDO
+        LOGIN_BLOQUEADO
+        CIERRE_SESION
+        REGISTRAR_CLIENTE
+        MODIFICAR_CLIENTE
+        ELIMINAR_CLIENTE
+        SISTEMA
+    }
+
+    class RegistroLog {
+        +fecha: String
+        +hora: String
+        +accion: TipoAccionLog
+        +actor: String
+        +detalle: String
+        +resumenDatos() String
+        +toCsvRow() String
+    }
+
+    class DesglosePlan {
+        +tipoPlan: String
+        +cantidadClientes: Int
+        +clientesAlDia: Int
+        +clientesMorosos: Int
+        +montoNominal: Double
+    }
+
+    class ResumenDashboard {
+        +totalUsuarios: Int
+        +totalClientes: Int
+        +totalAdministradores: Int
+        +usuariosActivos: Int
+        +usuariosInactivos: Int
+        +suscripcionesActivas: Int
+        +suscripcionesInactivas: Int
+        +desglosePlanes: List~DesglosePlan~
+    }
+
+    class ResumenFinanciero {
+        +totalClientes: Int
+        +clientesAlDia: Int
+        +clientesMorosos: Int
+        +tasaMorosidad: Double
+        +recaudacionAcumulada: Double
+        +ticketPromedio: Double
+        +tienePagosRegistradosSeparados: Boolean
+        +desglosePlanes: List~DesglosePlan~
+        +notaFuenteDatos: String
+    }
+
+    %% =========================================================
+    %% Capa Core, Repositorio y Servicios (shared/commonMain)
+    %% =========================================================
     class Gestor {
         <<singleton>>
-        -clientes: List~Cliente~
-        -administradores: List~Administrador~
+        -clientes: MutableList~Cliente~
+        -administradores: MutableList~Administrador~
         -siguienteClienteId: Int
         -siguienteAdminId: Int
-        -rutaArchivoClientes: String
-        -rutaArchivoAdmins: String
-        +generarSiguienteClienteId() Int
-        +generarSiguienteAdminId() Int
+        +ultimoErrorPersistencia: String?
         +cargarAdministradores(rutaArchivo: String) Unit
-        +guardarAdministradores(rutaArchivo: String) Unit
+        +guardarAdministradores(rutaArchivo: String) Boolean
         +cargarDatos(rutaArchivo: String) Unit
-        +guardarDatos(rutaArchivo: String) Unit
-        -parsearCamposCsv(linea: String) List~String~
+        +guardarDatos(rutaArchivo: String) Boolean
         +inscribirCliente(cliente: Cliente) Boolean
+        +actualizarCliente(clienteActualizado: Cliente) Boolean
         +quitarCliente(id: Int) Boolean
         +buscarCliente(criterio: String) List~Cliente~
-        +buscarClientePorId(id: Int) Cliente
-        +obtenerMorosos() List~Cliente~
-        +obtenerTodosLosUsuarios() List~Imprimible~
-        +obtenerListaClientes() List~Cliente~
-        +obtenerAdministradores() List~Administrador~
-        +registrarAdministrador(admin: Administrador) Unit
-        +iniciarSesion(usuario: String, clave: String) Administrador
-        +calcularGanancias() Double
+        +buscarClientesPorNombre(nombre: String) List~Cliente~
+        +buscarClientesPorIdTexto(textoId: String) List~Cliente~
+        +iniciarSesion(usuario: String, clave: String) Administrador?
         +obtenerMetricas() Map~String, Any~
     }
 
-    class Menu {
-        +solicitarAutenticacion() Boolean
-        +ejecutar() Unit
-        -limpiarConsola() Unit
-        -mostrarMenu() Unit
-        -inscribirClienteDesdeConsola() Unit
-        -quitarClienteDesdeConsola() Unit
-        -buscarClienteDesdeConsola() Unit
-        -mostrarMetricasDesdeConsola() Unit
+    class ValidadorDatos {
+        <<object>>
+        +validarNombreCliente(nombre: String) Result~String~
+        +validarTipoPlan(tipoPlan: String) Result~String~
+        +validarCosto(costoTexto: String) Result~Double~
+        +validarRangoFechas(inicioTexto: String, finTexto: String) Result~Pair~Fecha, Fecha~~
+        +parsearCamposCsv(linea: String) List~String~
     }
 
-%% Relaciones
+    class Formateador {
+        <<object>>
+        +formatearFechaHora(fh: FechaHoraSistema) Pair~String, String~
+        +formatearTimestampCompleto(fh: FechaHoraSistema) String
+        +formatearMoneda(monto: Double) String
+        +formatearPorcentaje(valor: Double) String
+    }
+
+    class CsvLogRepository {
+        -rutaArchivo: String
+        -registros: MutableList~RegistroLog~
+        +cargarLogs(rutaArchivo: String?) List~RegistroLog~
+        +registrar(registro: RegistroLog) Result~Unit~
+        +obtenerLogs() List~RegistroLog~
+        +obtenerUltimoLoginPorUsuario() Map~String, String~
+    }
+
+    class ResultadoLogin {
+        <<sealed interface>>
+    }
+
+    class AuthService {
+        +intentosFallidos: Int
+        +bloqueadoEnEjecucion: Boolean
+        +administradorActivo: Administrador?
+        +autenticar(usuario: String, clave: String) ResultadoLogin
+        +cerrarSesion() Administrador?
+    }
+
+    class MetricsService {
+        +obtenerResumenDashboard() ResumenDashboard
+        +obtenerResumenFinanciero() ResumenFinanciero
+    }
+
+    class GymAdminFacade {
+        <<facade>>
+        -repositorioLogs: RepositorioLogs
+        -authService: AuthService
+        -metricsService: MetricsService
+        -observadores: MutableSet~ObservadorSistema~
+        +agregarObservador(observador: ObservadorSistema) Unit
+        +eliminarObservador(observador: ObservadorSistema) Unit
+        +inicializar() Result~Unit~
+        +iniciarSesion(usuario: String, clave: String) ResultadoLogin
+        +cerrarSesion() Unit
+        +crearCliente(...) Result~Cliente~
+        +actualizarCliente(...) Result~Cliente~
+        +eliminarCliente(id: Int) Result~Cliente~
+        +obtenerResumenDashboard() ResumenDashboard
+        +obtenerResumenFinanciero() ResumenFinanciero
+    }
+
+    %% =========================================================
+    %% Capa ViewModel y UiState (shared/commonMain)
+    %% =========================================================
+    class AppViewModel {
+        +uiState: StateFlow~AppUiState~
+        +inicializarSistema(forzarRecarga: Boolean) Unit
+        +seleccionarSeccion(seccion: Seccion) Unit
+        +cerrarSesion() Unit
+    }
+
+    class LoginViewModel {
+        +uiState: StateFlow~LoginUiState~
+        +actualizarUsuario(valor: String) Unit
+        +actualizarClave(valor: String) Unit
+        +alternarVisibilidadClave() Unit
+        +intentarLogin() Unit
+    }
+
+    class DashboardViewModel {
+        +uiState: StateFlow~DashboardUiState~
+    }
+
+    class ClientesViewModel {
+        +uiState: StateFlow~ClientesUiState~
+        +actualizarBusqueda(texto: String) Unit
+        +abrirDialogoCrear() Unit
+        +abrirDialogoEditar(cliente: Cliente) Unit
+        +guardarFormulario() Unit
+        +confirmarEliminacion() Unit
+    }
+
+    class AdministradoresViewModel {
+        +uiState: StateFlow~AdministradoresUiState~
+    }
+
+    class LogsViewModel {
+        +uiState: StateFlow~LogsUiState~
+        +seleccionarCategoria(categoria: FiltroCategoriaLog) Unit
+        +actualizarBusqueda(texto: String) Unit
+    }
+
+    class MetricasViewModel {
+        +uiState: StateFlow~MetricasUiState~
+    }
+
+    %% =========================================================
+    %% Capa UI Compartida y Entradas de Plataforma
+    %% =========================================================
+    class Seccion {
+        <<enumeration>>
+        DASHBOARD
+        CLIENTES
+        ADMINISTRADORES
+        LOGS
+        METRICAS
+    }
+
+    class GymAdminApp {
+        <<composable>>
+        +GymAdminApp() Unit
+    }
+
+    class MainDesktop {
+        <<desktopApp>>
+        +main() Unit
+    }
+
+    class MenuCli {
+        <<desktopApp/cli>>
+        +ejecutar() Unit
+    }
+
+    %% =========================================================
+    %% Relaciones entre Capas
+    %% =========================================================
     Imprimible <|.. Usuario : implementa
+    Imprimible <|.. RegistroLog : implementa
     Usuario <|-- Administrador : hereda
     Usuario <|-- Cliente : hereda
     Cliente --> Suscripcion : tiene
     Suscripcion *-- Fecha : compone
-    Gestor o-- Cliente : agrega
-    Gestor o-- Administrador : agrega
-    Menu ..> Gestor : usa
-    Menu ..> Cliente : crea / manipula
-    Menu ..> Suscripcion : crea
-    Menu ..> Fecha : crea
-    Menu ..> Administrador : consulta
+    RegistroLog --> TipoAccionLog : clasifica
+    ResumenDashboard *-- DesglosePlan : agrupa
+    ResumenFinanciero *-- DesglosePlan : agrupa
+
+    Gestor o-- Cliente : gestiona
+    Gestor o-- Administrador : gestiona
+    Gestor ..> ValidadorDatos : usa
+    Gestor ..> PlataformaKmp : persiste CSV
+    Fecha ..> PlataformaKmp : fecha sistema
+
+    RepositorioLogs <|.. CsvLogRepository : implementa
+    CsvLogRepository o-- RegistroLog : almacena
+    CsvLogRepository ..> PlataformaKmp : persiste logs.csv
+    CsvLogRepository ..> ValidadorDatos : parsea CSV
+
+    AuthService ..> Gestor : autentica
+    AuthService ..> ResultadoLogin : retorna
+    AuthService ..> Formateador : timestamp
+    MetricsService ..> Gestor : consulta datos
+    MetricsService ..> ResumenDashboard : genera
+    MetricsService ..> ResumenFinanciero : genera
+
+    GymAdminFacade --> RepositorioLogs : delega auditoria
+    GymAdminFacade --> AuthService : delega acceso
+    GymAdminFacade --> MetricsService : delega metricas
+    GymAdminFacade ..> Gestor : coordina CRUD
+    GymAdminFacade o-- ObservadorSistema : notifica
+    GymAdminFacade ..> EventoSistema : emite
+
+    ObservadorSistema <|.. AppViewModel : implementa
+    ObservadorSistema <|.. LoginViewModel : implementa
+    ObservadorSistema <|.. DashboardViewModel : implementa
+    ObservadorSistema <|.. ClientesViewModel : implementa
+    ObservadorSistema <|.. AdministradoresViewModel : implementa
+    ObservadorSistema <|.. LogsViewModel : implementa
+    ObservadorSistema <|.. MetricasViewModel : implementa
+
+    AppViewModel --> GymAdminFacade : observa
+    AppViewModel ..> Seccion : navega
+    LoginViewModel --> GymAdminFacade : autentica
+    DashboardViewModel --> GymAdminFacade : consulta
+    ClientesViewModel --> GymAdminFacade : ejecuta CRUD
+    AdministradoresViewModel --> GymAdminFacade : consulta
+    LogsViewModel --> GymAdminFacade : consulta
+    MetricasViewModel --> GymAdminFacade : consulta
+
+    MainDesktop ..> GymAdminApp : inicia UI
+    GymAdminApp ..> AppViewModel : observa estado
+    GymAdminApp ..> LoginViewModel : pantalla login
+    GymAdminApp ..> DashboardViewModel : pantalla dashboard
+    GymAdminApp ..> ClientesViewModel : pantalla clientes
+    GymAdminApp ..> AdministradoresViewModel : pantalla admins
+    GymAdminApp ..> LogsViewModel : pantalla logs
+    GymAdminApp ..> MetricasViewModel : pantalla metricas
+    MenuCli ..> Gestor : consola original
