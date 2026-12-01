@@ -1,10 +1,10 @@
 Id,Nombre Completo,Suscripcion,Costo,FechaInicio,FechaFin
-1,"Alejandra Moran",Mensual,20000.0,17/8/2027,16/9/2027
+1,"La pollo",Mensual,20000.0,17/8/2027,16/9/2027
 2,"Maximo Aguirre",Trimestral,110000.0,14/12/2027,13/3/2028
 3,"Valentina Faúndez",Anual,180000.0,7/5/2027,6/5/2028
 4,"Cristiano Parada",Trimestral,110000.0,12/9/2026,11/12/2026
 5,"Victor Dahmer",Anual,200000.0,23/11/2027,22/11/2028
-6,"Neftalí Kast",Anual,200000.0,16/1/2027,15/1/2028
+6,"Neftalí Kast Nentanyahu",Anual,200000.0,16/1/2027,15/1/2028
 7,"Abigail Mendez",Trimestral,110000.0,22/11/2027,21/2/2028
 8,"Trinidad Parra",Mensual,30000.0,26/10/2025,25/11/2025
 9,"Cesar Vidal",Trimestral,70000.0,22/8/2026,21/11/2026
@@ -14,7 +14,7 @@ Id,Nombre Completo,Suscripcion,Costo,FechaInicio,FechaFin
 13,"Abigail Solis",Mensual,25000.0,17/8/2027,16/9/2027
 14,"Vicente Quiroz",Anual,190000.0,23/7/2026,22/7/2027
 15,"Nicanor Araya",Anual,190000.0,10/8/2026,9/8/2027
-16,"Carlos Opazo",Mensual,25000.0,21/5/2027,20/6/2027
+16,"Carlos Opazo Sahur",Mensual,25000.0,21/5/2027,20/6/2027
 17,"Gabriel Bachelet",Anual,200000.0,4/11/2026,3/11/2027
 18,"Carmen Lagos",Trimestral,70000.0,15/12/2025,14/3/2026
 19,"Antonia Gonzales",Anual,200000.0,22/8/2027,21/8/2028

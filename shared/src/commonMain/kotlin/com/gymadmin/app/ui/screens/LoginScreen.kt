@@ -1,6 +1,7 @@
 package com.gymadmin.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,14 +39,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gymadmin.app.resources.Res
+import com.gymadmin.app.resources.login_bg
 import com.gymadmin.app.ui.theme.GymColors
 import com.gymadmin.app.viewmodel.LoginViewModel
+import org.jetbrains.compose.resources.painterResource
 
 /**
  * Pantalla de autenticación exclusiva para administradores registrados.
@@ -62,16 +68,36 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(GymColors.FondoNegro)
-            .padding(24.dp),
+            .background(GymColors.FondoNegro),
         contentAlignment = Alignment.Center,
     ) {
+        Image(
+            painter = painterResource(Res.drawable.login_bg),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        // Velo oscuro degradado para mantener legibilidad sobre cualquier imagen de fondo.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            GymColors.FondoNegro.copy(alpha = 0.58f),
+                            GymColors.FondoNegro.copy(alpha = 0.78f),
+                        ),
+                    ),
+                ),
+        )
+
         Card(
-            modifier = Modifier.width(440.dp),
-            colors = CardDefaults.cardColors(containerColor = GymColors.SuperficieCarbon),
-            border = BorderStroke(1.dp, GymColors.BordeSutil),
+            modifier = Modifier.padding(24.dp).width(440.dp),
+            colors = CardDefaults.cardColors(containerColor = GymColors.SuperficieCarbon.copy(alpha = 0.94f)),
+            border = BorderStroke(1.dp, GymColors.DoradoPrincipal.copy(alpha = 0.35f)),
             shape = RoundedCornerShape(18.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         ) {
             Column(
                 modifier = Modifier.padding(32.dp),

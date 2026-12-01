@@ -1,0 +1,12 @@
+Fecha,Hora,Accion,Actor,Detalle
+30/11/2026,23:55:35,LOGIN_EXITOSO,"return","Inicio de sesión exitoso de Iván Maldonado (ID 1)"
+30/11/2026,23:56:11,MODIFICAR_CLIENTE,"return","Cliente modificado: ID 1 - La pollo (Mensual, vigencia 17/8/2027 a 16/9/2027)"
+30/11/2026,23:56:24,MODIFICAR_CLIENTE,"return","Cliente modificado: ID 6 - Neftalí Kast Nentanyahu (Anual, vigencia 16/1/2027 a 15/1/2028)"
+30/11/2026,23:56:33,MODIFICAR_CLIENTE,"return","Cliente modificado: ID 16 - Carlos Opazo Sahur (Mensual, vigencia 21/5/2027 a 20/6/2027)"
+30/11/2026,23:56:59,CIERRE_SESION,"return","Cierre de sesión de Iván Maldonado (ID 1)"
+30/11/2026,23:57:02,LOGIN_FALLIDO,"return","Intento fallido 1 de 3"
+30/11/2026,23:57:03,LOGIN_FALLIDO,"return","Intento fallido 2 de 3"
+30/11/2026,23:57:04,LOGIN_BLOQUEADO,"return","Acceso bloqueado para esta ejecución tras 3 intentos fallidos"
+30/11/2026,23:57:57,LOGIN_EXITOSO,"return","Inicio de sesión exitoso de Iván Maldonado (ID 1)"
+01/12/2026,00:06:20,CIERRE_SESION,"return","Cierre de sesión de Iván Maldonado (ID 1)"
+01/12/2026,00:09:58,LOGIN_FALLIDO,"return","Intento fallido 1 de 3"
