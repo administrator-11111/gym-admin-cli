@@ -54,6 +54,22 @@ class Suscripcion(
 
 
     companion object {
+        /** Planes aceptados por el sistema de suscripciones. */
+        val PLANES_VALIDOS: List<String> = listOf("Mensual", "Trimestral", "Anual")
+
+        /**
+         * Normaliza el nombre del plan respetando la capitalización estándar del dominio.
+         */
+        fun normalizarTipoPlan(tipoPlan: String): String {
+            return when (tipoPlan.trim().lowercase()) {
+                "mensual" -> "Mensual"
+                "trimestral" -> "Trimestral"
+                "anual" -> "Anual"
+                else -> throw IllegalArgumentException(
+                    "Plan no válido: '$tipoPlan'. Válidos: Mensual, Trimestral, Anual."
+                )
+            }
+        }
 
         fun duracionMeses(tipoPlan: String): Int {
             return when (tipoPlan.trim().lowercase()) {
@@ -64,11 +80,17 @@ class Suscripcion(
             }
         }
 
-
-        private fun calcularFechaFin(tipoPlan: String): Fecha {
-            val termino = Fecha()
+        /**
+         * Calcula la fecha de vencimiento a partir de una [fechaInicio] sin mutarla.
+         */
+        fun calcularFechaFinDesde(fechaInicio: Fecha, tipoPlan: String): Fecha {
+            val termino = fechaInicio.copiar()
             termino.sumarMeses(duracionMeses(tipoPlan))
             return termino
+        }
+
+        private fun calcularFechaFin(tipoPlan: String): Fecha {
+            return calcularFechaFinDesde(Fecha(), tipoPlan)
         }
     }
 }

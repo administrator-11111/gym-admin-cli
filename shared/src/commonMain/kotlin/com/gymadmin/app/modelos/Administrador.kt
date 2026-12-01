@@ -18,7 +18,9 @@ class Administrador(
 
     // Atributos privados
     private val nombreUsuario: String,
-    private val clave: String
+    private val clave: String,
+    private var activo: Boolean = true,
+    private var ultimoInicioSesion: String? = null,
 ) : Usuario(id, nombreCompleto) {
 
     /**
@@ -29,7 +31,27 @@ class Administrador(
     constructor(id: Int, nombreCompleto: String) : this(id, nombreCompleto, "admin", "admin")
 
     fun obtenerNombreUsuario(): String = nombreUsuario
+
+    /**
+     * Uso exclusivo para serialización CSV en la capa de persistencia; no exponer en interfaz ni logs.
+     */
     fun obtenerClave(): String = clave
+
+    fun estaActivo(): Boolean = activo
+    fun activar() { activo = true }
+    fun desactivar() { activo = false }
+
+    /**
+     * Devuelve la marca de tiempo del último inicio de sesión conocido o `null` si no hay registro.
+     */
+    fun obtenerUltimoInicioSesion(): String? = ultimoInicioSesion
+
+    /**
+     * Actualiza la marca de tiempo del último inicio de sesión del administrador.
+     */
+    fun registrarInicioSesion(fechaHora: String) {
+        ultimoInicioSesion = fechaHora
+    }
 
     /**
      * Comprueba si las credenciales recibidas coinciden con las almacenadas.
@@ -49,10 +71,12 @@ class Administrador(
      * @return String con ID, nombre y rol de administrador.
      */
     override fun resumenDatos(): String {
-        return "${super.resumenDatos()} [Admin: $nombreUsuario]"
+        val estado = if (activo) "Activo" else "Inactivo"
+        return "${super.resumenDatos()} [Admin: $nombreUsuario | $estado]"
     }
 
     fun toCsvRow(): String {
-        return "$id,\"$nombreCompleto\",$nombreUsuario,$clave"
+        val nombreSeguro = nombreCompleto.replace("\"", "'")
+        return "$id,\"$nombreSeguro\",$nombreUsuario,$clave"
     }
 }

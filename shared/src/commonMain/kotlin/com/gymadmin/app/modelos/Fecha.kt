@@ -51,11 +51,29 @@ class Fecha(
     }
 
     /**
+     * Crea una instancia independiente con el mismo día, mes y año.
+     */
+    fun copiar(): Fecha = Fecha(dia, mes, anio)
+
+    /**
      * Compara cronológicamente dos fechas (permite usar `<`, `>`, etc.).
      * Reemplaza a la conversión a `LocalDate` que se usaba para comparar.
      */
     override fun compareTo(other: Fecha): Int =
         compareValuesBy(this, other, { it.anio }, { it.mes }, { it.dia })
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Fecha) return false
+        return dia == other.dia && mes == other.mes && anio == other.anio
+    }
+
+    override fun hashCode(): Int {
+        var result = dia
+        result = 31 * result + mes
+        result = 31 * result + anio
+        return result
+    }
 
     /**
      * Devuelve la fecha en formato "dia/mes/anio".

@@ -8,7 +8,7 @@ package com.gymadmin.app.modelos
  * @constructor Crea un cliente con ID, nombre y suscripción.
  */
 class Cliente(
-    // Atributos heraddos de clase Usuario
+    // Atributos heredados de clase Usuario
     id: Int,
     nombreCompleto: String,
 
@@ -16,6 +16,12 @@ class Cliente(
     private val suscripcionActual: Suscripcion,
     private var activo: Boolean = true
 ) : Usuario(id, nombreCompleto) {
+
+    init {
+        if (esMoroso()) {
+            activo = false
+        }
+    }
 
     /**
      * Constructor secundario que crea un cliente con una suscripción mensual por defecto.
@@ -28,9 +34,21 @@ class Cliente(
         suscripcionActual = Suscripcion(tipoPlan = "Mensual", costo = 0.0)
     )
 
-    fun estaActivo(): Boolean = activo
+    fun estaActivo(): Boolean = activo && !esMoroso()
     fun activar() { activo = true }
     fun desactivar() { activo = false }
+
+    /**
+     * Crea una nueva instancia del cliente conservando su [id] con los datos actualizados.
+     */
+    fun conDatosActualizados(nuevoNombre: String, nuevaSuscripcion: Suscripcion): Cliente {
+        return Cliente(
+            id = id,
+            nombreCompleto = nuevoNombre,
+            suscripcionActual = nuevaSuscripcion,
+            activo = true,
+        )
+    }
 
     /**
      * Verifica si la suscripción del cliente ha caducado.
@@ -53,12 +71,13 @@ class Cliente(
     fun obtenerFechaFin(): Fecha = suscripcionActual.obtenerFechaFin()
 
     override fun resumenDatos() : String {
-        val estado = if (activo) "Activo" else "Inactivo"
+        val estado = if (estaActivo()) "Activo" else "Inactivo"
         return "${super.resumenDatos()}(Plan: ${suscripcionActual.obtenerTipoPlan()} | Desde: ${suscripcionActual.obtenerFechaInicio()} | Hasta: ${suscripcionActual.obtenerFechaFin()} | Estado: $estado)"
     }
 
     fun toCsvRow(): String {
-        return "$id,\"$nombreCompleto\",${suscripcionActual.obtenerTipoPlan()},${suscripcionActual.obtenerCosto()},${suscripcionActual.obtenerFechaInicio()},${suscripcionActual.obtenerFechaFin()}"
+        val nombreSeguro = nombreCompleto.replace("\"", "'")
+        return "$id,\"$nombreSeguro\",${suscripcionActual.obtenerTipoPlan()},${suscripcionActual.obtenerCosto()},${suscripcionActual.obtenerFechaInicio()},${suscripcionActual.obtenerFechaFin()}"
     }
 }
 
