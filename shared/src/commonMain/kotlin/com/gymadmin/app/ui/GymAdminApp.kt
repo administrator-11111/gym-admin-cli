@@ -14,11 +14,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gymadmin.app.ui.navigation.BarraNavegacion
 import com.gymadmin.app.ui.navigation.Seccion
@@ -32,14 +38,34 @@ import com.gymadmin.app.ui.theme.GymAdminTheme
 import com.gymadmin.app.ui.theme.GymColors
 import com.gymadmin.app.viewmodel.AppViewModel
 
+private class GymAdminViewModelStoreOwner : ViewModelStoreOwner {
+    override val viewModelStore: ViewModelStore = ViewModelStore()
+}
+
 /**
  * Raíz visual multiplataforma de GymAdmin.
  *
- * Orquesta la carga inicial, el flujo de autenticación y la navegación entre las secciones
- * del panel administrativo mediante [AppViewModel].
+ * Garantiza que exista un [ViewModelStoreOwner] disponible en `LocalViewModelStoreOwner`
+ * (necesario en entornos como Compose Desktop) y delega el flujo visual a [GymAdminAppContenido].
  */
 @Composable
-fun GymAdminApp(
+fun GymAdminApp() {
+    val ownerExistente = LocalViewModelStoreOwner.current
+    if (ownerExistente != null) {
+        GymAdminAppContenido()
+    } else {
+        val ownerPropio = remember { GymAdminViewModelStoreOwner() }
+        DisposableEffect(ownerPropio) {
+            onDispose { ownerPropio.viewModelStore.clear() }
+        }
+        CompositionLocalProvider(LocalViewModelStoreOwner provides ownerPropio) {
+            GymAdminAppContenido()
+        }
+    }
+}
+
+@Composable
+private fun GymAdminAppContenido(
     appViewModel: AppViewModel = viewModel { AppViewModel() },
 ) {
     val state by appViewModel.uiState.collectAsStateWithLifecycle()
