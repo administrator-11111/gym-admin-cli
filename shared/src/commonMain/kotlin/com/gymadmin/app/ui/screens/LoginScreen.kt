@@ -97,13 +97,13 @@ fun LoginScreen(
                     }
                     Column {
                         Text(
-                            text = "GymAdmin",
+                            text = "UCM GYM",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = GymColors.DoradoPrincipal,
                         )
                         Text(
-                            text = "Acceso exclusivo para administradores",
+                            text = "",
                             style = MaterialTheme.typography.bodySmall,
                             color = GymColors.TextoSecundario,
                         )
@@ -240,7 +240,7 @@ fun LoginScreen(
                 }
 
                 Text(
-                    text = "Fuente de credenciales: administradores.csv",
+                    text = "¿Olvidaste tu contraseña?",
                     style = MaterialTheme.typography.labelSmall,
                     color = GymColors.TextoSecundario,
                 )

@@ -65,14 +65,14 @@ fun AdministradoresScreen(
             TarjetaIndicador(
                 titulo = "Administradores registrados",
                 valor = state.administradores.size.toString(),
-                detalle = "Cuentas cargadas desde administradores.csv",
+                detalle = "",
                 icono = Icons.Rounded.AdminPanelSettings,
                 modifier = Modifier.weight(1f),
             )
             TarjetaIndicador(
                 titulo = "Cuentas activas",
                 valor = state.totalActivos.toString(),
-                detalle = "Operador actual: ${state.usuarioSesionActual ?: "Sin sesión"}",
+                detalle = "",
                 icono = Icons.Rounded.VerifiedUser,
                 colorAcento = GymColors.VerdeEstado,
                 colorContenedorIcono = GymColors.VerdeContenedorOscuro,
