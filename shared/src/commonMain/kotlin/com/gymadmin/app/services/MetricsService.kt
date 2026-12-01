@@ -59,8 +59,7 @@ class MetricsService {
         val recaudacion = metricas["ganancias"] as? Double ?: 0.0
         val ticketPromedio = metricas["ticketPromedio"] as? Double ?: 0.0
 
-        val notaFuente = "Fuente de datos: data/usuarios.csv. El proyecto no incorpora un archivo " +
-            "independiente de transacciones (pagos.csv), por lo que la recaudación total acumulada " +
+        val notaFuente = "La recaudación total acumulada " +
             "y el ticket promedio reflejan la suma del costo nominal de las suscripciones registradas."
 
         return ResumenFinanciero(

@@ -1,4 +1,5 @@
 Fecha,Hora,Accion,Actor,Detalle
+<<<<<<< HEAD
 30/11/2026,23:55:35,LOGIN_EXITOSO,"return","Inicio de sesión exitoso de Iván Maldonado (ID 1)"
 30/11/2026,23:56:11,MODIFICAR_CLIENTE,"return","Cliente modificado: ID 1 - La pollo (Mensual, vigencia 17/8/2027 a 16/9/2027)"
 30/11/2026,23:56:24,MODIFICAR_CLIENTE,"return","Cliente modificado: ID 6 - Neftalí Kast Nentanyahu (Anual, vigencia 16/1/2027 a 15/1/2028)"
@@ -10,3 +11,11 @@ Fecha,Hora,Accion,Actor,Detalle
 30/11/2026,23:57:57,LOGIN_EXITOSO,"return","Inicio de sesión exitoso de Iván Maldonado (ID 1)"
 01/12/2026,00:06:20,CIERRE_SESION,"return","Cierre de sesión de Iván Maldonado (ID 1)"
 01/12/2026,00:09:58,LOGIN_FALLIDO,"return","Intento fallido 1 de 3"
+=======
+30/11/2026,23:56:33,LOGIN_FALLIDO,"lucas","Intento fallido 1 de 3"
+30/11/2026,23:56:41,LOGIN_FALLIDO,"lucas","Intento fallido 2 de 3"
+30/11/2026,23:56:53,LOGIN_BLOQUEADO,"Lucas","Acceso bloqueado para esta ejecución tras 3 intentos fallidos"
+30/11/2026,23:58:13,LOGIN_EXITOSO,"lucas","Inicio de sesión exitoso de Lucas Sierra (ID 2)"
+01/12/2026,00:03:57,CIERRE_SESION,"lucas","Cierre de sesión de Lucas Sierra (ID 2)"
+01/12/2026,00:10:33,LOGIN_EXITOSO,"lucas","Inicio de sesión exitoso de Lucas Sierra (ID 2)"
+>>>>>>> b19de0d0c9989fb724bc3cb665452143c4cb3108
