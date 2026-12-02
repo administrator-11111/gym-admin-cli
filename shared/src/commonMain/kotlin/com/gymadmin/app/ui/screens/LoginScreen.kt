@@ -116,7 +116,7 @@ fun LoginScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.FitnessCenter,
-                            contentDescription = "GymAdmin",
+                            contentDescription = "UCM GYM",
                             tint = GymColors.DoradoPrincipal,
                             modifier = Modifier.size(26.dp),
                         )

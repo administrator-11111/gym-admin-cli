@@ -71,14 +71,14 @@ fun BarraNavegacion(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.FitnessCenter,
-                            contentDescription = "GymAdmin",
+                            contentDescription = "UCM GYM",
                             tint = GymColors.DoradoPrincipal,
                             modifier = Modifier.size(22.dp),
                         )
                     }
                     Column {
                         Text(
-                            text = "GymAdmin",
+                            text = "UCM GYM",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = GymColors.DoradoPrincipal,
