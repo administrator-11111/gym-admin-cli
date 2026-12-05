@@ -4,7 +4,7 @@ import com.gymadmin.app.plataforma.FechaHoraSistema
 import kotlin.math.roundToLong
 
 /**
- * Utilidades de formateo puras en Kotlin común (sin APIs JVM como `String.format`).
+ * Utilidades de formateo puras en Kotlin común.
  */
 object Formateador {
 
