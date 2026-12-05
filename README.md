@@ -4,7 +4,7 @@
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.2-4285F4.svg?logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![JVM](https://img.shields.io/badge/Platform-JVM%2017%2B-ED8B00.svg?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-En%20Desarrollo%20(GUI%20KMP)-brightgreen.svg)]()
+[![Status](https://img.shields.io/badge/Status-Versi%C3%B3n%20Final%20(GUI%20KMP)-brightgreen.svg)]()
 
 > Aplicación de escritorio con interfaz gráfica desarrollada en **Kotlin Multiplatform (KMP)** y **Compose Multiplatform (Material 3)** para la gestión integral de socios, control de vencimiento de suscripciones, detección de morosos, auditoría de eventos y análisis financiero de ingresos en un gimnasio. Conserva además la interfaz de consola (CLI) original como referencia funcional.
 
@@ -21,6 +21,7 @@
 7. [Instrucciones de Instalación y Ejecución](#-instrucciones-de-instalación-y-ejecución)
 8. [Principios de POO Aplicados](#-principios-de-poo-aplicados)
 9. [Tecnologías y Requisitos](#-tecnologías-y-requisitos)
+10. [Autores](#-autores)
 
 ---
 
@@ -89,159 +90,28 @@ El sistema se organiza en un proyecto Gradle multi-módulo compuesto por `:share
 ```
 
 ### Patrones de Diseño Aplicados
-- **Singleton (`object Gestor` y `GymAdminFacade.instanciaPorDefecto`):** Garantiza una única fuente de verdad en memoria para clientes, administradores, contadores de IDs y estado de bloqueo por ejecución.
-- **Facade (`GymAdminFacade`):** Desacopla los ViewModels de la coordinación interna entre `Gestor`, `AuthService`, `MetricsService`, `ValidadorDatos` y `CsvLogRepository`.
-- **Observer (`ObservadorSistema` y `EventoSistema`):** Propaga notificaciones (`DATOS_CARGADOS`, `CLIENTES_ACTUALIZADOS`, `ADMINISTRADORES_ACTUALIZADOS`, `LOGS_ACTUALIZADOS`, `SESION_ACTUALIZADA`) hacia todos los ViewModels suscritos.
-- **MVVM + Flujo Unidireccional de Datos (UDF):** Cada pantalla observa un único `StateFlow` inmutable y delega todas las acciones al ViewModel correspondiente.
+- **Singleton — Creacional (`object Gestor` y `GymAdminFacade.instanciaPorDefecto`):** Garantiza una única fuente de verdad en memoria para clientes, administradores, contadores de IDs y estado de bloqueo por ejecución.
+- **Facade — Estructural (`GymAdminFacade`):** Provee un punto de entrada unificado que oculta y coordina la lógica entre `Gestor`, `AuthService`, `MetricsService`, `ValidadorDatos` y `CsvLogRepository`.
+- **Observer — De Comportamiento (`ObservadorSistema` y `EventoSistema`):** Propaga notificaciones (`DATOS_CARGADOS`, `CLIENTES_ACTUALIZADOS`, `ADMINISTRADORES_ACTUALIZADOS`, `LOGS_ACTUALIZADOS`, `SESION_ACTUALIZADA`) hacia todos los ViewModels suscritos sin acoplarlos entre sí.
+- **MVVM + Flujo Unidireccional de Datos (UDF):** Cada pantalla observa un único `StateFlow` inmutable (`*UiState`) y delega todas las acciones al ViewModel correspondiente.
 
 ---
 
 ## 📊 Modelo de Dominio y Diagrama UML
 
-El diseño completo actualizado se encuentra en [docs/uml.mmd](docs/uml.mmd).
+El diagrama de clases UML definitivo se encuentra en la carpeta [`docs/`](docs/):
 
-### Diagrama de Clases Simplificado (Mermaid)
+- **Imagen en alta resolución:** [docs/img/high-res.png](docs/img/high-res.png)
+- **Diagrama vectorial (SVG):** [docs/img/uml.svg](docs/img/uml.svg)
+- **Código fuente (Mermaid):** [docs/uml.mmd](docs/uml.mmd)
 
-```mermaid
-classDiagram
-    class Imprimible {
-        <<interface>>
-        +resumenDatos() String
-    }
+![Diagrama de Clases UML definitivo de GymAdmin](docs/img/high-res.png)
 
-    class RepositorioLogs {
-        <<interface>>
-        +cargarLogs(rutaArchivo: String?) List~RegistroLog~
-        +registrar(registro: RegistroLog) Result~Unit~
-        +obtenerLogs() List~RegistroLog~
-        +obtenerUltimoLoginPorUsuario() Map~String, String~
-    }
-
-    class ObservadorSistema {
-        <<interface>>
-        +onDatosActualizados(evento: EventoSistema) Unit
-    }
-
-    class Usuario {
-        <<abstract>>
-        +id: Int
-        +nombreCompleto: String
-        +resumenDatos() String
-    }
-
-    class Administrador {
-        -nombreUsuario: String
-        -clave: String
-        -activo: Boolean
-        -ultimoInicioSesion: String?
-        +obtenerNombreUsuario() String
-        +estaActivo() Boolean
-        +obtenerUltimoInicioSesion() String?
-        +registrarInicioSesion(fechaHora: String) Unit
-        +validarCredenciales(usuario: String, clave: String) Boolean
-        +resumenDatos() String
-        +toCsvRow() String
-    }
-
-    class Cliente {
-        -suscripcionActual: Suscripcion
-        -activo: Boolean
-        +estaActivo() Boolean
-        +esMoroso() Boolean
-        +conDatosActualizados(nuevoNombre: String, nuevaSuscripcion: Suscripcion) Cliente
-        +obtenerCostoSuscripcion() Double
-        +obtenerTipoPlan() String
-        +obtenerFechaInicio() Fecha
-        +obtenerFechaFin() Fecha
-        +resumenDatos() String
-        +toCsvRow() String
-    }
-
-    class Suscripcion {
-        -tipoPlan: String
-        -costo: Double
-        -fechaInicio: Fecha
-        -fechaFin: Fecha
-        +obtenerTipoPlan() String
-        +obtenerCosto() Double
-        +obtenerFechaInicio() Fecha
-        +obtenerFechaFin() Fecha
-        +normalizarTipoPlan(tipoPlan: String)$ String
-        +duracionMeses(tipoPlan: String)$ Int
-        +calcularFechaFinDesde(fechaInicio: Fecha, tipoPlan: String)$ Fecha
-    }
-
-    class Fecha {
-        -dia: Int
-        -mes: Int
-        -anio: Int
-        +copiar() Fecha
-        +sumarMeses(n: Int) Unit
-        +compareTo(other: Fecha) Int
-        +toString() String
-        +desdeString(cadena: String)$ Fecha
-    }
-
-    class RegistroLog {
-        +fecha: String
-        +hora: String
-        +accion: TipoAccionLog
-        +actor: String
-        +detalle: String
-        +resumenDatos() String
-        +toCsvRow() String
-    }
-
-    class Gestor {
-        <<singleton>>
-        -clientes: MutableList~Cliente~
-        -administradores: MutableList~Administrador~
-        +ultimoErrorPersistencia: String?
-        +cargarAdministradores(rutaArchivo: String) Unit
-        +guardarAdministradores(rutaArchivo: String) Boolean
-        +cargarDatos(rutaArchivo: String) Unit
-        +guardarDatos(rutaArchivo: String) Boolean
-        +inscribirCliente(cliente: Cliente) Boolean
-        +actualizarCliente(clienteActualizado: Cliente) Boolean
-        +quitarCliente(id: Int) Boolean
-        +buscarCliente(criterio: String) List~Cliente~
-        +obtenerMorosos() List~Cliente~
-        +iniciarSesion(usuario: String, clave: String) Administrador?
-        +obtenerMetricas() Map~String, Any~
-    }
-
-    class GymAdminFacade {
-        <<facade>>
-        -repositorioLogs: RepositorioLogs
-        -authService: AuthService
-        -metricsService: MetricsService
-        +inicializar(...) Result~Unit~
-        +iniciarSesion(usuario: String, clave: String) ResultadoLogin
-        +cerrarSesion() Unit
-        +crearCliente(...) Result~Cliente~
-        +actualizarCliente(...) Result~Cliente~
-        +eliminarCliente(id: Int) Result~Cliente~
-        +obtenerResumenDashboard() ResumenDashboard
-        +obtenerResumenFinanciero() ResumenFinanciero
-    }
-
-%% Relaciones
-    Imprimible <|.. Usuario : implementa
-    Imprimible <|.. RegistroLog : implementa
-    Usuario <|-- Administrador : hereda
-    Usuario <|-- Cliente : hereda
-    Cliente --> Suscripcion : tiene
-    Suscripcion *-- Fecha : compone
-    Gestor o-- Cliente : agrega
-    Gestor o-- Administrador : agrega
-    RepositorioLogs <|.. CsvLogRepository : implementa
-    CsvLogRepository o-- RegistroLog : almacena
-    GymAdminFacade --> RepositorioLogs : delega auditoría
-    GymAdminFacade --> AuthService : delega acceso
-    GymAdminFacade --> MetricsService : delega métricas
-    GymAdminFacade ..> Gestor : coordina CRUD
-    GymAdminFacade o-- ObservadorSistema : notifica
-```
+### Entidades y Contratos Principales
+- **Contratos e Interfaces (`interfaces/`):** `Imprimible`, `RepositorioLogs`, `ObservadorSistema` y `EventoSistema`.
+- **Modelos del Dominio (`modelos/`):** `Usuario` (clase abstracta base), `Administrador`, `Cliente`, `Suscripcion`, `Fecha` (calendario multiplataforma con validación de bisiestos), `RegistroLog`, `TipoAccionLog` y los DTOs de métricas (`ResumenDashboard`, `ResumenFinanciero`, `DesglosePlan`).
+- **Servicios y Núcleo (`core/`, `services/`, `repositories/`):** `Gestor` (Singleton), `ValidadorDatos`, `Formateador`, `CsvLogRepository`, `AuthService`, `MetricsService` y `GymAdminFacade`.
+- **Presentación (`viewmodel/`, `ui/`):** 7 ViewModels (`AppViewModel`, `LoginViewModel`, `DashboardViewModel`, `ClientesViewModel`, `AdministradoresViewModel`, `LogsViewModel`, `MetricasViewModel`) con sus respectivos `*UiState` y pantallas en Compose.
 
 ---
 
@@ -262,8 +132,10 @@ gym-admin-cli/
 │       └── main.kt                         # Punto de entrada gráfico Desktop
 ├── docs/
 │   ├── img/
-│   │   └── UML.pdf                         # Diagrama UML renderizado
-│   └── uml.mmd                             # Diagrama completo multiplataforma en Mermaid
+│   │   ├── high-res.png                    # Diagrama UML definitivo en alta resolución
+│   │   ├── uml.svg                         # Diagrama UML definitivo en formato vectorial
+│   │   └── UML.pdf                         # Exportación UML previa en PDF
+│   └── uml.mmd                             # Código fuente Mermaid del UML definitivo
 ├── gradle/
 │   ├── libs.versions.toml                  # Catálogo centralizado de versiones
 │   └── wrapper/                            # Gradle Wrapper (9.5.1)
@@ -309,34 +181,36 @@ gym-admin-cli/
 
 ## 💾 Persistencia de Datos (CSV)
 
-El sistema administra tres archivos CSV en la carpeta `data/` en codificación **UTF-8**. En JVM, `Plataforma.jvm.kt` (`resolverRutaDatos`) detecta automáticamente `data/` en la raíz o `../data` al ejecutar desde `:desktopApp:run` (también admite la propiedad `-Dgymadmin.data.dir=...`).
+El sistema administra tres archivos CSV en la carpeta `data/` en codificación **UTF-8**. En JVM, `Plataforma.jvm.kt` (`resolverRutaDatos`) detecta automáticamente `data/` en la raíz o `../data` al ejecutar con Gradle (también admite la propiedad `-Dgymadmin.data.dir=...`).
 
 ### Estructura de Archivos
 
 - **`data/usuarios.csv`** (clientes y suscripciones):
 ```csv
 Id,Nombre Completo,Suscripcion,Costo,FechaInicio,FechaFin
-1,"La pollo",Mensual,20000.0,17/8/2027,16/9/2027
-2,"Maximo Aguirre",Trimestral,110000.0,14/12/2027,13/3/2028
+1,"Ejemplo Socio",Mensual,25000.0,01/12/2026,01/01/2027
+2,"Segundo Socio",Trimestral,65000.0,01/11/2026,01/02/2027
 ```
 
 - **`data/administradores.csv`** (cuentas con acceso al panel):
 ```csv
 Id,Nombre Completo,Usuario,Clave
-1,"Iván Maldonado",return,1234
+1,"Administrador Ejemplo",admin_ejemplo,clave_ejemplo
 ```
-*(Si el archivo no existe al iniciar, `Gestor` crea una cuenta por defecto `admin` / `admin`.)*
+*(Si el archivo no existe al iniciar, `Gestor` crea automáticamente un administrador inicial por defecto para permitir el primer acceso; para producción se recomienda configurar credenciales propias en el CSV local).*
 
 - **`data/logs.csv`** (auditoría de eventos administrativos):
 ```csv
 Fecha,Hora,Accion,Actor,Detalle
-30/11/2026,23:55:35,LOGIN_EXITOSO,"return","Inicio de sesión exitoso de Iván Maldonado (ID 1)"
+04/12/2026,10:30:00,LOGIN_EXITOSO,"admin_ejemplo","Inicio de sesión exitoso de Administrador Ejemplo (ID 1)"
 ```
+*(Si `logs.csv` no existe al iniciar, `CsvLogRepository` lo crea automáticamente con su cabecera al registrar el primer evento).*
 
-### Parser Robusto con Soporte para Comillas
+### Parser Robusto y Consistencia en Disco
 [ValidadorDatos.kt](shared/src/commonMain/kotlin/com/gymadmin/app/core/ValidadorDatos.kt) implementa `parsearCamposCsv(linea)` caracter por caracter con bandera `dentroComillas`:
-- Respeta textos delimitados por comillas dobles (como nombres o detalles con comas).
+- Respeta textos delimitados por comillas dobles (como nombres o detalles con comas) y sanitiza comillas al guardar.
 - Tolera filas malformadas mediante bloques `try-catch` en `Gestor` para que un registro dañado no interrumpa la carga del resto.
+- Ante errores de escritura al editar (`actualizarCliente`) o eliminar (`quitarCliente`) en `usuarios.csv`, `Gestor` revierte el cambio en memoria (*rollback*) para evitar divergencias entre RAM y disco.
 
 ---
 
@@ -348,15 +222,15 @@ La aplicación principal abre una ventana Desktop (`GymAdmin — Panel Administr
 
 | Pantalla | Archivo | Funcionalidades Clave |
 |---|---|---|
-| **Login** | `LoginScreen.kt` | Autenticación contra `administradores.csv`, botón para mostrar/ocultar contraseña, contador de intentos restantes y bloqueo por toda la ejecución actual tras **3 intentos fallidos**. |
+| **Login** | `LoginScreen.kt` | Autenticación contra `administradores.csv` sobre fondo gráfico (`login_bg.jpeg`), botón para mostrar/ocultar contraseña, contador de intentos restantes y bloqueo por toda la ejecución actual tras **3 intentos fallidos**. |
 | **Dashboard** | `DashboardScreen.kt` | Reloj y fecha del sistema actualizados en vivo, 5 tarjetas de indicadores reales (total de usuarios, activos, inactivos, suscripciones activas e inactivas) y tabla de distribución por plan. |
-| **Clientes** | `ClientesScreen.kt` | Tabla conectada a `usuarios.csv`, búsqueda por `Nombre o ID`, `Solo nombre` o `Solo ID`, filtros (`Todos`, `Vigentes`, `Vencidas`), alta (`CREATE`), edición (`UPDATE`) mediante diálogo validado y baja (`DELETE`) con diálogo de confirmación. |
-| **Administradores** | `AdministradoresScreen.kt` | Resumen de cuentas registradas/activas y listado con ID, usuario, nombre completo, último inicio de sesión (hidratado desde `logs.csv`) y estado, **sin exponer contraseñas**. |
+| **Clientes** | `ClientesScreen.kt` | Tabla conectada a `usuarios.csv`, búsqueda por `Nombre o ID`, `Solo nombre` o `Solo ID`, filtros (`Todos`, `Vigentes`, `Vencidas`), alta (`CREATE`), edición (`UPDATE`) mediante diálogo validado, baja (`DELETE`) con diálogo de confirmación y avisos visuales (`BannerMensaje`). |
+| **Administradores** | `AdministradoresScreen.kt` | Vista de consulta segura con resumen de cuentas registradas/activas y listado con ID, usuario, nombre completo, último inicio de sesión (hidratado desde `logs.csv`) y estado, **sin exponer contraseñas**. |
 | **Logs** | `LogsScreen.kt` | Bitácora cronológica inversa desde `logs.csv` con filtros por categoría (`Todos`, `Accesos`, `Clientes`, `Seguridad`) y búsqueda textual. |
 | **Métricas** | `MetricasScreen.kt` | 6 indicadores financieros reales (total clientes, al día, morosos, tasa de morosidad, recaudación total acumulada y ticket promedio), desglose por plan y nota metodológica transparente sobre la fuente CSV. |
 
 ### Modo Consola Heredado (CLI)
-Para quienes deseen revisar o ejecutar el flujo original en terminal, se conserva el REPL en `desktopApp/src/main/kotlin/com/gymadmin/app/cli/MainCli.kt` y `Menu.kt`, conectado directamente al mismo singleton `Gestor` con 7 opciones de menú (`[1]` listar usuarios, `[2]` inscribir cliente, `[3]` quitar cliente, `[4]` revisar morosos, `[5]` buscar cliente, `[6]` métricas financieras, `[7]` guardar y salir).
+Como referencia funcional de la primera versión, se conserva en código el módulo CLI (`desktopApp/src/main/kotlin/com/gymadmin/app/cli/MainCli.kt` y `Menu.kt`), conectado al mismo singleton `Gestor` con 7 opciones de menú (`[1]` listar usuarios, `[2]` inscribir cliente, `[3]` quitar cliente, `[4]` revisar morosos, `[5]` buscar cliente, `[6]` métricas financieras, `[7]` guardar y salir). La ejecución principal del sistema corresponde íntegramente a la interfaz gráfica Desktop.
 
 ---
 
@@ -367,28 +241,32 @@ Para quienes deseen revisar o ejecutar el flujo original en terminal, se conserv
 - **Gradle:** No requiere instalación previa; el proyecto incluye **Gradle Wrapper** (`gradlew` / `gradlew.bat`, Gradle 9.5.1).
 - **IDE recomendado:** IntelliJ IDEA o Android Studio con soporte para Kotlin Multiplatform y Compose.
 
-### Opción A: Ejecución desde IntelliJ IDEA (Recomendado)
-1. Abrir **IntelliJ IDEA**.
-2. Seleccionar **File** -> **Open...** y elegir la carpeta raíz del proyecto.
-3. Esperar a que Gradle sincronice las dependencias de `:shared` y `:desktopApp`.
-4. Para iniciar la **interfaz gráfica**, abrir `desktopApp/src/main/kotlin/com/gymadmin/app/main.kt` y hacer clic en **Run** junto a `fun main()`.
-5. *(Opcional)* Para iniciar la **CLI clásica**, abrir `desktopApp/src/main/kotlin/com/gymadmin/app/cli/MainCli.kt` y ejecutar su `fun main()` con la raíz del proyecto como directorio de trabajo.
+### Pasos de Instalación y Ejecución
 
-### Opción B: Ejecución y Pruebas por Consola (Gradle Wrapper)
-Abrir una terminal (PowerShell en Windows o Bash en Linux/macOS) en la raíz del proyecto:
+1. **Clonar el repositorio:**
+```bash
+git clone https://github.com/administrator-11111/gym-admin-cli.git
+cd gym-admin-cli
+```
 
+2. **Abrir el proyecto:**
+   - Desde **IntelliJ IDEA** o **Android Studio**: seleccionar **File -> Open...** y elegir la carpeta raíz `gym-admin-cli`.
+   - O bien abrir una terminal (PowerShell / CMD) directamente en la raíz del proyecto.
+
+3. **Sincronizar Gradle (si utilizas IDE):**
+   - Esperar a que Gradle sincronice las dependencias de `:shared` y `:desktopApp`.
+
+4. **Ejecutar la aplicación:**
+   Desde la raíz del proyecto en Windows (PowerShell o CMD):
 ```powershell
-# 1. Ejecutar la aplicación gráfica Desktop (Windows PowerShell)
-.\gradlew.bat :desktopApp:run
+.\gradlew.bat run
+```
+   *(También puedes iniciar la interfaz gráfica desde IntelliJ IDEA ejecutando `fun main()` en `desktopApp/src/main/kotlin/com/gymadmin/app/main.kt`).*
 
-# (En Linux / macOS)
-./gradlew :desktopApp:run
-
-# 2. Ejecutar las pruebas unitarias y de integración
-.\gradlew.bat :shared:jvmTest check
-
-# 3. Empaquetar instalador nativo (opcional: MSI, DMG o DEB según el SO)
-.\gradlew.bat :desktopApp:packageDistributionForCurrentOS
+### Verificación y Pruebas (Opcional)
+Para compilar ambos módulos y ejecutar la suite de verificación configurada en Gradle:
+```powershell
+.\gradlew.bat check
 ```
 
 ---
@@ -401,7 +279,7 @@ Abrir una terminal (PowerShell en Windows o Bash en Linux/macOS) en la raíz del
 | **Encapsulamiento** | Atributos privados (`private val/var`) en `Cliente`, `Administrador`, `Suscripcion`, `Fecha`, `Gestor`, `AuthService` y `CsvLogRepository`, con acceso controlado y protección de credenciales. |
 | **Herencia** | `Cliente` y `Administrador` extienden `Usuario`, reutilizando `id`, `nombreCompleto` y la base de `resumenDatos()`. |
 | **Polimorfismo** | Sobrescritura de `resumenDatos()` en `Cliente`, `Administrador` y `RegistroLog` (implementando `Imprimible`), además de `CsvLogRepository` implementando `RepositorioLogs` y los `ViewModel` implementando `ObservadorSistema`. |
-| **Composición** | `Suscripcion` compone objetos `Fecha` para definir su vigencia; `ResumenDashboard` y `ResumenFinanciero` agrupan `DesglosePlan`. |
+| **Composición** | `Cliente` compone su `Suscripcion` actual; `Suscripcion` compone objetos `Fecha` para definir su vigencia; `ResumenDashboard` y `ResumenFinanciero` agrupan `DesglosePlan`. |
 | **Agregación** | `Gestor` gestiona colecciones de `Cliente` y `Administrador`; `GymAdminFacade` coordina servicios y notifica a una colección de `ObservadorSistema`. |
 
 ---
@@ -410,10 +288,21 @@ Abrir una terminal (PowerShell en Windows o Bash en Linux/macOS) en la raíz del
 
 - **Lenguaje:** Kotlin `2.4.21` (Kotlin Multiplatform)
 - **Framework UI:** Compose Multiplatform `1.12.2` + Material 3 (`1.12.0-alpha03`) + Material Icons Extended (`1.7.3`)
-- **Arquitectura y Concurrencia:** `androidx.lifecycle` (`lifecycle-viewmodel-compose` / `lifecycle-runtime-compose` `2.11.0`) y `kotlinx-coroutines` (`1.11.0`)
+- **Arquitectura y Concurrencia:** `androidx.lifecycle` (`lifecycle-viewmodel-compose` / `lifecycle-runtime-compose` `2.11.0`) y `kotlinx-coroutines` (`1.11.0`, `core` y `swing`)
 - **Plataforma de Ejecución:** JVM 17+ (Compose Desktop en `:desktopApp`, target `jvm()` en `:shared` con `commonMain` libre de `java.*`)
-- **Sistema de Construcción y Pruebas:** Gradle `9.5.1` (Kotlin DSL + Version Catalog), `kotlin-test`, `kotlinx-coroutines-test` y JUnit `4.13.2`
+- **Sistema de Construcción y Pruebas:** Gradle `9.5.1` (Kotlin DSL + Version Catalog), `kotlin-test` y `kotlinx-coroutines-test`
 - **Control de Versiones:** Git
+
+---
+
+## 👥 Autores
+
+Equipo de desarrollo — **Programación Avanzada**, Universidad Católica del Maule (UCM):
+
+- **Iván Maldonado Rodríguez**
+- **Lucas Sierra Aguirre**
+- **Alonso López Riquelme**
+- **Yeral Mendez Torres**
 
 ---
 
