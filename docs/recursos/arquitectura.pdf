@@ -1,0 +1,884 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960.00 575.00] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R /F4 7 0 R >> >> /Contents 8 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Length 15104 >>
+stream
+[] 0 d
+1.00 w
+1.000 1.000 1.000 rg
+0.00 0.00 960.00 575.00 re f
+[] 0 d
+[] 0 d
+1.00 w
+0.120 0.230 0.370 rg
+18.00 529.00 924.00 34.00 re f
+[] 0 d
+1.000 1.000 1.000 rg
+BT
+/F2 11.00 Tf
+1 0 0 1 30.00 548.00 Tm
+(GymAdmin - Arquitectura Modular KMP y Flujo de Comunicación entre Capas) Tj
+ET
+0.840 0.900 0.960 rg
+BT
+/F3 7.20 Tf
+1 0 0 1 30.00 536.00 Tm
+(Desacoplamiento estricto: Presentación \(Compose\) | Control \(MVVM\) | Fachada y Dominio | Plataforma expect/actual | CSV) Tj
+ET
+[] 0 d
+1.00 w
+0.960 0.970 0.990 rg
+0.220 0.240 0.480 RG
+23.00 457.00 m
+937.00 457.00 l
+939.76 457.00 942.00 459.24 942.00 462.00 c
+942.00 514.00 l
+942.00 516.76 939.76 519.00 937.00 519.00 c
+23.00 519.00 l
+20.24 519.00 18.00 516.76 18.00 514.00 c
+18.00 462.00 l
+18.00 459.24 20.24 457.00 23.00 457.00 c
+B
+[] 0 d
+0.220 0.240 0.480 rg
+BT
+/F2 7.60 Tf
+1 0 0 1 28.00 506.00 Tm
+(MÓDULO :desktopApp \(Lanzador JVM Desktop y Consola Heredada\)) Tj
+ET
+[] 0 d
+0.90 w
+1.000 1.000 1.000 rg
+0.220 0.240 0.480 RG
+40.00 465.00 m
+462.00 465.00 l
+464.21 465.00 466.00 466.79 466.00 469.00 c
+466.00 495.00 l
+466.00 497.21 464.21 499.00 462.00 499.00 c
+40.00 499.00 l
+37.79 499.00 36.00 497.21 36.00 495.00 c
+36.00 469.00 l
+36.00 466.79 37.79 465.00 40.00 465.00 c
+B
+[] 0 d
+0.220 0.240 0.480 rg
+BT
+/F2 7.80 Tf
+1 0 0 1 147.65 485.00 Tm
+(desktopApp/.../main.kt  \(Punto de entrada gráfico\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.80 Tf
+1 0 0 1 154.71 473.00 Tm
+(Abre Window \(1280x800 dp\) e invoca GymAdminApp\(\) de :shared) Tj
+ET
+[] 0 d
+0.90 w
+0.980 0.980 0.980 rg
+0.450 0.500 0.560 RG
+498.00 465.00 m
+920.00 465.00 l
+922.21 465.00 924.00 466.79 924.00 469.00 c
+924.00 495.00 l
+924.00 497.21 922.21 499.00 920.00 499.00 c
+498.00 499.00 l
+495.79 499.00 494.00 497.21 494.00 495.00 c
+494.00 469.00 l
+494.00 466.79 495.79 465.00 498.00 465.00 c
+B
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F2 7.80 Tf
+1 0 0 1 595.32 485.00 Tm
+(desktopApp/.../cli/MainCli.kt + Menu.kt  \(CLI heredada\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.80 Tf
+1 0 0 1 612.71 473.00 Tm
+(REPL imperativo de 7 opciones conectado al Singleton Gestor) Tj
+ET
+[] 0 d
+1.10 w
+0.972 0.980 0.990 rg
+0.120 0.230 0.370 RG
+23.00 69.00 m
+937.00 69.00 l
+939.76 69.00 942.00 71.24 942.00 74.00 c
+942.00 436.00 l
+942.00 438.76 939.76 441.00 937.00 441.00 c
+23.00 441.00 l
+20.24 441.00 18.00 438.76 18.00 436.00 c
+18.00 74.00 l
+18.00 71.24 20.24 69.00 23.00 69.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.60 Tf
+1 0 0 1 28.00 428.00 Tm
+(MÓDULO :shared \(Kotlin Multiplatform - Núcleo compartido, MVVM e Interfaz Compose\)) Tj
+ET
+0.220 0.240 0.480 RG
+0.90 w
+[] 0 d
+420.00 465.00 m
+420.00 419.00 l
+S
+[] 0 d
+0.220 0.240 0.480 RG
+1.00 w
+[] 0 d
+416.80 425.50 m
+420.00 419.00 l
+423.20 425.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+453.00 446.50 78.00 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 460.32 449.00 Tm
+(inicia GymAdminApp\(\)) Tj
+ET
+[] 0 d
+0.95 w
+0.940 0.960 1.000 rg
+0.220 0.240 0.480 RG
+40.00 363.00 m
+682.00 363.00 l
+684.21 363.00 686.00 364.79 686.00 367.00 c
+686.00 415.00 l
+686.00 417.21 684.21 419.00 682.00 419.00 c
+40.00 419.00 l
+37.79 419.00 36.00 417.21 36.00 415.00 c
+36.00 367.00 l
+36.00 364.79 37.79 363.00 40.00 363.00 c
+B
+[] 0 d
+0.220 0.240 0.480 rg
+BT
+/F2 7.80 Tf
+1 0 0 1 46.00 406.00 Tm
+(1. Capa de Presentación \(commonMain/ui/\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.90 Tf
+1 0 0 1 46.00 393.00 Tm
+(GymAdminApp.kt  |  BarraNavegacion.kt  |  Theme \(Dark + Gold\)  |  components/ \(Diálogos, Tablas, Banners\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.90 Tf
+1 0 0 1 46.00 380.00 Tm
+(6 Pantallas Compose: LoginScreen  |  DashboardScreen  |  ClientesScreen  |  AdministradoresScreen  |  LogsScreen  |  MetricasScreen) Tj
+ET
+0.220 0.240 0.480 rg
+BT
+/F3 6.50 Tf
+1 0 0 1 46.00 369.00 Tm
+(Sin lógica de negocio ni acceso a archivos. Solo dibuja el UiState actual y envía eventos al ViewModel.) Tj
+ET
+0.220 0.240 0.480 RG
+0.90 w
+[] 0 d
+240.00 363.00 m
+240.00 339.00 l
+S
+[] 0 d
+0.220 0.240 0.480 RG
+1.00 w
+[] 0 d
+236.80 345.50 m
+240.00 339.00 l
+243.20 345.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+107.25 347.50 95.50 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 115.40 350.00 Tm
+(Eventos UI \(clics, texto\)) Tj
+ET
+0.220 0.240 0.480 RG
+0.90 w
+[] 0 d
+460.00 339.00 m
+460.00 363.00 l
+S
+[] 0 d
+0.220 0.240 0.480 RG
+1.00 w
+[] 0 d
+463.20 356.50 m
+460.00 363.00 l
+456.80 356.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+513.75 347.50 102.50 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 522.23 350.00 Tm
+(Observa StateFlow<*UiState>) Tj
+ET
+[] 0 d
+0.95 w
+1.000 1.000 1.000 rg
+0.220 0.240 0.480 RG
+40.00 287.00 m
+682.00 287.00 l
+684.21 287.00 686.00 288.79 686.00 291.00 c
+686.00 335.00 l
+686.00 337.21 684.21 339.00 682.00 339.00 c
+40.00 339.00 l
+37.79 339.00 36.00 337.21 36.00 335.00 c
+36.00 291.00 l
+36.00 288.79 37.79 287.00 40.00 287.00 c
+B
+[] 0 d
+0.220 0.240 0.480 rg
+BT
+/F2 7.80 Tf
+1 0 0 1 46.00 326.00 Tm
+(2. Capa de Control y Gestión de Estados \(commonMain/viewmodel/\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.60 Tf
+1 0 0 1 46.00 313.00 Tm
+(7 ViewModels: AppViewModel, LoginViewModel, DashboardViewModel, ClientesViewModel, AdministradoresViewModel, LogsViewModel, MetricasViewModel) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F3 6.50 Tf
+1 0 0 1 46.00 299.00 Tm
+(Exponen StateFlow<*UiState> inmutable \(MutableStateFlow privado\) e implementan ObservadorSistema \(onDatosActualizados + onCleared\).) Tj
+ET
+0.480 0.340 0.080 RG
+0.90 w
+[] 0 d
+240.00 287.00 m
+240.00 261.00 l
+S
+[] 0 d
+0.480 0.340 0.080 RG
+1.00 w
+[] 0 d
+236.80 267.50 m
+240.00 261.00 l
+243.20 267.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+90.25 270.50 109.50 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 99.06 273.00 Tm
+(Invoca operaciones de negocio) Tj
+ET
+0.100 0.370 0.420 RG
+0.90 w
+[3 2.5] 0 d
+460.00 261.00 m
+460.00 287.00 l
+S
+[] 0 d
+0.100 0.370 0.420 RG
+1.00 w
+[] 0 d
+463.20 280.50 m
+460.00 287.00 l
+456.80 280.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+508.25 270.50 123.50 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 517.73 273.00 Tm
+(Notifica EventoSistema \(Observer\)) Tj
+ET
+[] 0 d
+1.00 w
+1.000 1.000 1.000 rg
+0.480 0.340 0.080 RG
+40.00 147.00 m
+920.00 147.00 l
+922.21 147.00 924.00 148.79 924.00 151.00 c
+924.00 257.00 l
+924.00 259.21 922.21 261.00 920.00 261.00 c
+40.00 261.00 l
+37.79 261.00 36.00 259.21 36.00 257.00 c
+36.00 151.00 l
+36.00 148.79 37.79 147.00 40.00 147.00 c
+B
+[] 0 d
+0.480 0.340 0.080 rg
+BT
+/F2 7.60 Tf
+1 0 0 1 46.00 248.00 Tm
+(3. Capa de Fachada, Servicios, Reglas de Negocio y Dominio \(commonMain/services, core, modelos, repositories, interfaces\)) Tj
+ET
+[] 0 d
+1.00 w
+0.480 0.340 0.080 rg
+51.00 215.00 m
+701.00 215.00 l
+702.66 215.00 704.00 216.34 704.00 218.00 c
+704.00 238.00 l
+704.00 239.66 702.66 241.00 701.00 241.00 c
+51.00 241.00 l
+49.34 241.00 48.00 239.66 48.00 238.00 c
+48.00 218.00 l
+48.00 216.34 49.34 215.00 51.00 215.00 c
+f
+[] 0 d
+1.000 1.000 1.000 rg
+BT
+/F2 8.00 Tf
+1 0 0 1 299.68 230.00 Tm
+(GymAdminFacade  <<Facade + Subject>>) Tj
+ET
+0.990 0.950 0.850 rg
+BT
+/F1 6.30 Tf
+1 0 0 1 206.66 220.00 Tm
+(Puerta única: valida entradas, coordina autenticación, métricas, CRUD en Gestor, auditoría y emite EventoSistema) Tj
+ET
+[] 0 d
+0.80 w
+0.980 0.985 0.995 rg
+0.450 0.520 0.600 RG
+51.00 155.00 m
+191.00 155.00 l
+192.66 155.00 194.00 156.34 194.00 158.00 c
+194.00 204.00 l
+194.00 205.66 192.66 207.00 191.00 207.00 c
+51.00 207.00 l
+49.34 207.00 48.00 205.66 48.00 204.00 c
+48.00 158.00 l
+48.00 156.34 49.34 155.00 51.00 155.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.10 Tf
+1 0 0 1 94.66 197.00 Tm
+(ValidadorDatos) Tj
+ET
+0.480 0.340 0.080 rg
+BT
+/F3 5.90 Tf
+1 0 0 1 106.84 188.00 Tm
+(<<object>>) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 92.20 178.00 Tm
+(Valida nombre, plan,) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 93.64 169.80 Tm
+(costo, rango fechas) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 93.64 161.60 Tm
+(y parsea campos CSV) Tj
+ET
+[] 0 d
+0.80 w
+0.980 0.985 0.995 rg
+0.450 0.520 0.600 RG
+207.00 155.00 m
+347.00 155.00 l
+348.66 155.00 350.00 156.34 350.00 158.00 c
+350.00 204.00 l
+350.00 205.66 348.66 207.00 347.00 207.00 c
+207.00 207.00 l
+205.34 207.00 204.00 205.66 204.00 204.00 c
+204.00 158.00 l
+204.00 156.34 205.34 155.00 207.00 155.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.10 Tf
+1 0 0 1 256.30 197.00 Tm
+(AuthService) Tj
+ET
+0.480 0.340 0.080 rg
+BT
+/F3 5.90 Tf
+1 0 0 1 261.42 188.00 Tm
+(<<service>>) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 252.52 178.00 Tm
+(Control de login,) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 249.64 169.80 Tm
+(3 intentos fallidos) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 248.20 161.60 Tm
+(y bloqueo en memoria) Tj
+ET
+[] 0 d
+0.80 w
+0.980 0.985 0.995 rg
+0.450 0.520 0.600 RG
+363.00 155.00 m
+503.00 155.00 l
+504.66 155.00 506.00 156.34 506.00 158.00 c
+506.00 204.00 l
+506.00 205.66 504.66 207.00 503.00 207.00 c
+363.00 207.00 l
+361.34 207.00 360.00 205.66 360.00 204.00 c
+360.00 158.00 l
+360.00 156.34 361.34 155.00 363.00 155.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.10 Tf
+1 0 0 1 406.66 197.00 Tm
+(MetricsService) Tj
+ET
+0.480 0.340 0.080 rg
+BT
+/F3 5.90 Tf
+1 0 0 1 417.42 188.00 Tm
+(<<service>>) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 407.08 178.00 Tm
+(ResumenDashboard y) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 408.52 169.80 Tm
+(ResumenFinanciero) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 409.96 161.60 Tm
+(por tipo de plan) Tj
+ET
+[] 0 d
+0.80 w
+0.980 0.985 0.995 rg
+0.450 0.520 0.600 RG
+519.00 155.00 m
+701.00 155.00 l
+702.66 155.00 704.00 156.34 704.00 158.00 c
+704.00 204.00 l
+704.00 205.66 702.66 207.00 701.00 207.00 c
+519.00 207.00 l
+517.34 207.00 516.00 205.66 516.00 204.00 c
+516.00 158.00 l
+516.00 156.34 517.34 155.00 519.00 155.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.10 Tf
+1 0 0 1 579.90 197.00 Tm
+(CsvLogRepository) Tj
+ET
+0.480 0.340 0.080 rg
+BT
+/F3 5.90 Tf
+1 0 0 1 583.10 188.00 Tm
+(<<RepositorioLogs>>) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 579.76 178.00 Tm
+(Carga y anexa eventos) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 581.20 169.80 Tm
+(en logs.csv; hidrata) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 584.08 161.60 Tm
+(ultimoInicioSesion) Tj
+ET
+[] 0 d
+0.80 w
+0.980 0.985 0.995 rg
+0.450 0.520 0.600 RG
+719.00 155.00 m
+909.00 155.00 l
+910.66 155.00 912.00 156.34 912.00 158.00 c
+912.00 204.00 l
+912.00 205.66 910.66 207.00 909.00 207.00 c
+719.00 207.00 l
+717.34 207.00 716.00 205.66 716.00 204.00 c
+716.00 158.00 l
+716.00 156.34 717.34 155.00 719.00 155.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.10 Tf
+1 0 0 1 783.90 197.00 Tm
+(Gestor + Modelos) Tj
+ET
+0.480 0.340 0.080 rg
+BT
+/F3 5.90 Tf
+1 0 0 1 781.43 188.00 Tm
+(<<singleton + dominio>>) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 769.36 178.00 Tm
+(object Gestor \(CRUD + rollback\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 779.44 169.80 Tm
+(Usuario, Cliente, Admin,) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.00 Tf
+1 0 0 1 769.36 161.60 Tm
+(Suscripcion, Fecha, Formateador) Tj
+ET
+0.480 0.340 0.080 RG
+0.90 w
+[3 2.5] 0 d
+704.00 228.00 m
+760.00 228.00 l
+760.00 207.00 l
+S
+[] 0 d
+0.480 0.340 0.080 RG
+1.00 w
+[] 0 d
+756.80 213.50 m
+760.00 207.00 l
+763.20 213.50 l
+S
+[] 0 d
+0.450 0.500 0.560 RG
+0.90 w
+[3 2.5] 0 d
+832.00 465.00 m
+832.00 207.00 l
+S
+[] 0 d
+0.450 0.500 0.560 RG
+1.00 w
+[] 0 d
+828.80 213.50 m
+832.00 207.00 l
+835.20 213.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+789.50 347.50 85.00 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 797.15 350.00 Tm
+(CLI usa directo Gestor) Tj
+ET
+0.100 0.370 0.420 RG
+0.90 w
+[3 2.5] 0 d
+610.00 147.00 m
+610.00 129.00 l
+S
+[] 0 d
+0.100 0.370 0.420 RG
+1.00 w
+[] 0 d
+606.80 135.50 m
+610.00 129.00 l
+613.20 135.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+570.50 134.50 29.00 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 575.50 137.00 Tm
+(expect) Tj
+ET
+0.100 0.370 0.420 RG
+0.90 w
+[3 2.5] 0 d
+814.00 147.00 m
+814.00 129.00 l
+S
+[] 0 d
+0.100 0.370 0.420 RG
+1.00 w
+[] 0 d
+810.80 135.50 m
+814.00 129.00 l
+817.20 135.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+824.50 134.50 29.00 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 829.50 137.00 Tm
+(expect) Tj
+ET
+[] 0 d
+0.95 w
+0.930 0.980 0.980 rg
+0.100 0.370 0.420 RG
+40.00 79.00 m
+462.00 79.00 l
+464.21 79.00 466.00 80.79 466.00 83.00 c
+466.00 125.00 l
+466.00 127.21 464.21 129.00 462.00 129.00 c
+40.00 129.00 l
+37.79 129.00 36.00 127.21 36.00 125.00 c
+36.00 83.00 l
+36.00 80.79 37.79 79.00 40.00 79.00 c
+B
+[] 0 d
+0.100 0.370 0.420 rg
+BT
+/F2 7.40 Tf
+1 0 0 1 46.00 116.00 Tm
+(4a. Contrato Multiplataforma \(commonMain/plataforma/Plataforma.kt\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.40 Tf
+1 0 0 1 46.00 103.00 Tm
+(7 funciones expect sin java.io ni java.time: fechaActualDelSistema, fechaHoraActualDelSistema,) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.40 Tf
+1 0 0 1 46.00 91.00 Tm
+(resolverRutaDatos, existeArchivo, leerLineas, escribirLineas, agregarLinea) Tj
+ET
+0.100 0.370 0.420 RG
+0.90 w
+[3 2.5] 0 d
+466.00 104.00 m
+494.00 104.00 l
+S
+[] 0 d
+[] 0 d
+1.00 w
+1.000 1.000 1.000 rg
+0.100 0.370 0.420 RG
+494.00 104.00 m
+486.00 99.50 l
+486.00 108.50 l
+h
+B
+[] 0 d
+1.000 1.000 1.000 rg
+465.50 111.50 29.00 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 470.50 114.00 Tm
+(actual) Tj
+ET
+[] 0 d
+0.95 w
+0.930 0.980 0.980 rg
+0.100 0.370 0.420 RG
+498.00 79.00 m
+920.00 79.00 l
+922.21 79.00 924.00 80.79 924.00 83.00 c
+924.00 125.00 l
+924.00 127.21 922.21 129.00 920.00 129.00 c
+498.00 129.00 l
+495.79 129.00 494.00 127.21 494.00 125.00 c
+494.00 83.00 l
+494.00 80.79 495.79 79.00 498.00 79.00 c
+B
+[] 0 d
+0.100 0.370 0.420 rg
+BT
+/F2 7.40 Tf
+1 0 0 1 504.00 116.00 Tm
+(4b. Implementación JVM Desktop \(jvmMain/plataforma/Plataforma.jvm.kt\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.40 Tf
+1 0 0 1 504.00 103.00 Tm
+(Implementa funciones actual usando LocalDate, LocalDateTime, File y OutputStreamWriter \(UTF-8\).) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 6.40 Tf
+1 0 0 1 504.00 91.00 Tm
+(Resuelve automáticamente data/ o ../data y soporta -Dgymadmin.data.dir) Tj
+ET
+0.120 0.230 0.370 RG
+0.90 w
+[] 0 d
+709.00 79.00 m
+709.00 57.00 l
+S
+[] 0 d
+0.120 0.230 0.370 RG
+1.00 w
+[] 0 d
+705.80 63.50 m
+709.00 57.00 l
+712.20 63.50 l
+S
+[] 0 d
+[] 0 d
+1.000 1.000 1.000 rg
+725.25 64.50 39.50 10.00 re f
+[] 0 d
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 730.74 67.00 Tm
+(E/S UTF-8) Tj
+ET
+[] 0 d
+1.00 w
+0.960 0.960 0.960 rg
+0.350 0.400 0.460 RG
+23.00 13.00 m
+937.00 13.00 l
+939.76 13.00 942.00 15.24 942.00 18.00 c
+942.00 52.00 l
+942.00 54.76 939.76 57.00 937.00 57.00 c
+23.00 57.00 l
+20.24 57.00 18.00 54.76 18.00 52.00 c
+18.00 18.00 l
+18.00 15.24 20.24 13.00 23.00 13.00 c
+B
+[] 0 d
+0.120 0.230 0.370 rg
+BT
+/F2 7.80 Tf
+1 0 0 1 30.00 40.00 Tm
+(5. Persistencia en Disco \(data/\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 7.30 Tf
+1 0 0 1 260.00 40.00 Tm
+(data/usuarios.csv \(Clientes y Suscripciones\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 7.30 Tf
+1 0 0 1 520.00 40.00 Tm
+(data/administradores.csv \(Operadores\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F1 7.30 Tf
+1 0 0 1 760.00 40.00 Tm
+(data/logs.csv \(Bitácora de auditoría\)) Tj
+ET
+0.250 0.310 0.390 rg
+BT
+/F3 6.60 Tf
+1 0 0 1 30.00 25.00 Tm
+(Carga automática al iniciar, reescritura con rollback en Gestor y escritura incremental por evento en CsvLogRepository.) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000283 00000 n 
+0000000380 00000 n 
+0000000482 00000 n 
+0000000587 00000 n 
+0000000682 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+15839
+%%EOF
